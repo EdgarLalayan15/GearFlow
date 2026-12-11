@@ -1,0 +1,72 @@
+﻿@page
+@model GearFlow.Pages.Catalog.IndexModel
+@{ ViewData["Title"] = "Каталог"; }
+
+<section class="hero" style="min-height:auto;padding:30px 40px">
+    <div class="banner-label">КАТАЛОГ</div>
+    <h1 style="font-size:28px;margin:8px 0">Обери свою техніку</h1>
+    <p>Фільтр за категорією, наявністю та сортуванням.</p>
+</section>
+
+<form method="get" class="filter-panel" style="width:91%;margin:0 auto 25px">
+    <input name="searchText" value="@Model.SearchText" placeholder="Пошук за назвою" style="flex:1;min-width:180px" />
+    <select name="categoryId">
+        <option value="">Усі категорії</option>
+        @foreach (var c in Model.Categories)
+        {
+            <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option>
+        }
+    </select>
+    <select name="sortBy">
+        <option value="name" selected="@(Model.SortBy == "name")">За назвою</option>
+        <option value="price_asc" selected="@(Model.SortBy == "price_asc")">Ціна ↑</option>
+        <option value="price_desc" selected="@(Model.SortBy == "price_desc")">Ціна ↓</option>
+    </select>
+    <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text)">
+        <input type="checkbox" name="onlyInStock" value="true" checked="@Model.OnlyInStock" style="width:auto" />
+        Тільки в наявності
+    </label>
+    <button type="submit">Знайти</button>
+</form>
+
+<div class="catalog-heading">
+    <h2>Товари</h2>
+    <div style="color:var(--text);font-size:14px">Знайдено: <strong>@Model.Products.Count</strong></div>
+</div>
+
+@if (Model.Products.Count == 0)
+{
+    <div class="empty-catalog" style="width:91%;margin:0 auto 50px">
+        <div style="font-size:50px">🔎</div>
+        <h3>За вашим запитом товари не знайдено</h3>
+        <p>Спробуйте змінити фільтри.</p>
+        <a class="btn-primary" asp-page="/Catalog/Index">Скинути фільтри</a>
+    </div>
+}
+else
+{
+    <div class="products-grid">
+        @foreach (var p in Model.Products)
+        {
+            <article class="product-card">
+                <a class="product-image" asp-page="/Products/Details" asp-route-id="@p.Id">
+                    <span class="product-id">#@p.Id</span>
+                    <span class="product-image-icon">📦</span>
+                </a>
+                <div class="product-info">
+                    <span class="product-category">@p.Category?.Name</span>
+                    <a class="product-name" asp-page="/Products/Details" asp-route-id="@p.Id">@p.Name</a>
+                    <div class="product-stock @(p.StockQuantity > 0 ? "stock-available" : "stock-unavailable")">
+                        @(p.StockQuantity > 0 ? $"У наявності: {p.StockQuantity}" : "Немає в наявності")
+                    </div>
+                    <div class="product-bottom">
+                        <div class="product-price">@p.Price грн</div>
+                        <a class="btn-buy" asp-page="/Products/Details" asp-route-id="@p.Id">
+                            @(p.StockQuantity > 0 ? "Купити" : "Деталі")
+                        </a>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+}

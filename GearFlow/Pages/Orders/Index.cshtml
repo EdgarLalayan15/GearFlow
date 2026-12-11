@@ -1,0 +1,36 @@
+﻿@page
+@model GearFlow.Pages.Orders.IndexModel
+@{ ViewData["Title"] = "Мої замовлення"; }
+
+<div class="orders-page">
+    <h1 style="margin-top:0;color:var(--dark)">Мої замовлення</h1>
+    @if (Model.Orders.Count == 0)
+    {
+        <div class="empty-catalog">
+            <div style="font-size:60px">📋</div>
+            <h3>Замовлень поки немає</h3>
+            <p>Як тільки оформите перше замовлення — воно з'явиться тут.</p>
+            <a class="btn-primary" asp-page="/Catalog/Index">До каталогу</a>
+        </div>
+    }
+    else
+    {
+        <div class="orders-list">
+            @foreach (var o in Model.Orders)
+            {
+                <div class="order-card">
+                    <div style="flex:1;min-width:220px">
+                        <span class="order-number">№ @o.OrderNumber</span>
+                        <span class="order-status status-@o.Status.ToString().ToLower()">@o.Status</span>
+                        <div class="order-meta">
+                            <span>📅 @o.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</span>
+                            <span>📦 @o.Items.Sum(i => i.Quantity) товарів</span>
+                        </div>
+                        <div class="order-total">@o.TotalAmount грн</div>
+                    </div>
+                    <a class="btn-secondary" asp-page="/Orders/Details" asp-route-id="@o.Id">Деталі замовлення</a>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,14 @@
+﻿@page
+@model GearFlow.Pages.Account.RegisterModel
+@{ ViewData["Title"] = "Реєстрація"; }
+<div class="form-page">
+    <h1>Реєстрація</h1>
+    <form class="form-card" method="post">
+        <div asp-validation-summary="All" class="alert-error"></div>
+        <div class="form-field"><label asp-for="Input.FullName">Повне ім'я</label><input asp-for="Input.FullName" /><span asp-validation-for="Input.FullName" class="field-error"></span></div>
+        <div class="form-field"><label asp-for="Input.Email">Email</label><input asp-for="Input.Email" type="email" /><span asp-validation-for="Input.Email" class="field-error"></span></div>
+        <div class="form-field"><label asp-for="Input.Password">Пароль</label><input asp-for="Input.Password" type="password" /><span asp-validation-for="Input.Password" class="field-error"></span></div>
+        <div class="form-field"><label asp-for="Input.ConfirmPassword">Підтвердження пароля</label><input asp-for="Input.ConfirmPassword" type="password" /><span asp-validation-for="Input.ConfirmPassword" class="field-error"></span></div>
+        <button type="submit" class="btn-primary">Зареєструватися</button>
+    </form>
+</div>

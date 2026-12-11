@@ -1,0 +1,32 @@
+﻿@page
+@model GearFlow.Pages.Admin.Products.IndexModel
+@{ ViewData["Title"] = "Товари"; }
+<div class="admin-page">
+    <h1>Керування товарами</h1>
+    <div class="admin-toolbar"><a class="btn-primary" asp-page="/Admin/Products/Create">+ Створити товар</a></div>
+    <table class="admin-table">
+        <thead><tr><th>#</th><th>Назва</th><th>Категорія</th><th>Ціна</th><th>Склад</th><th>Активний</th><th>Дії</th></tr></thead>
+        <tbody>
+        @foreach (var p in Model.Products)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.Name</td>
+                <td>@p.Category?.Name</td>
+                <td>@p.Price грн</td>
+                <td>@p.StockQuantity</td>
+                <td>@(p.IsActive ? "✓" : "✗")</td>
+                <td>
+                    <a class="btn-secondary" asp-page="/Admin/Products/Edit" asp-route-id="@p.Id">Редагувати</a>
+                    @if (p.IsActive)
+                    {
+                        <form method="post" asp-page-handler="Archive" asp-route-id="@p.Id" style="display:inline">
+                            <button type="submit" class="btn-danger">Архівувати</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

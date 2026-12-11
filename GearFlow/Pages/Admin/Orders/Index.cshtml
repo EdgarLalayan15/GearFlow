@@ -1,0 +1,33 @@
+﻿@page
+@model GearFlow.Pages.Admin.Orders.IndexModel
+@{ ViewData["Title"] = "Усі замовлення"; }
+<div class="admin-page">
+    <h1>Усі замовлення</h1>
+    @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert-error">@Model.Error</div> }
+    <table class="admin-table">
+        <thead><tr><th>№</th><th>Дата</th><th>Клієнт</th><th>Сума</th><th>Статус</th><th>Дії</th></tr></thead>
+        <tbody>
+        @foreach (var o in Model.Orders)
+        {
+            <tr>
+                <td>@o.OrderNumber</td>
+                <td>@o.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@o.User?.FullName</td>
+                <td>@o.TotalAmount грн</td>
+                <td><span class="order-status status-@o.Status.ToString().ToLower()">@o.Status</span></td>
+                <td>
+                    @if (o.Status == GearFlow.Models.Enums.OrderStatus.New)
+                    {
+                        <form method="post" asp-page-handler="Change" asp-route-id="@o.Id" asp-route-newStatus="Processing" style="display:inline"><button type="submit" class="btn-primary">→ Processing</button></form>
+                        <form method="post" asp-page-handler="Change" asp-route-id="@o.Id" asp-route-newStatus="Cancelled" style="display:inline"><button type="submit" class="btn-danger">Скасувати</button></form>
+                    }
+                    else if (o.Status == GearFlow.Models.Enums.OrderStatus.Processing)
+                    {
+                        <form method="post" asp-page-handler="Change" asp-route-id="@o.Id" asp-route-newStatus="Completed" style="display:inline"><button type="submit" class="btn-primary">→ Completed</button></form>
+                    }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

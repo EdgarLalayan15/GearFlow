@@ -1,0 +1,11 @@
+﻿@page
+@model GearFlow.Pages.Admin.IndexModel
+@{ ViewData["Title"] = "Адмінка"; }
+<div class="admin-page">
+    <h1>Адмінка GearFlow</h1>
+    <div class="admin-tiles">
+        <a class="admin-tile" asp-page="/Admin/Products/Index"><span>📦</span>Товари</a>
+        <a class="admin-tile" asp-page="/Admin/Categories/Index"><span>🗂</span>Категорії</a>
+        <a class="admin-tile" asp-page="/Admin/Orders/Index"><span>📋</span>Замовлення</a>
+    </div>
+</div>

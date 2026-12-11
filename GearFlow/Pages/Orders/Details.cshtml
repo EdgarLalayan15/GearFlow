@@ -1,0 +1,47 @@
+﻿@page "{id:int}"
+@model GearFlow.Pages.Orders.DetailsModel
+@{ ViewData["Title"] = "Замовлення"; }
+
+<div class="orders-page">
+    <div class="order-success-banner">
+        <div class="order-success-emoji">🎉</div>
+        <div>
+            <h2>Дякуємо за замовлення!</h2>
+            <p>Номер: <strong>@Model.Order!.OrderNumber</strong> · статус: <span class="order-status status-@Model.Order.Status.ToString().ToLower()">@Model.Order.Status</span></p>
+        </div>
+    </div>
+
+    <div class="order-info">
+        <p><strong>Дата:</strong> @Model.Order.CreatedAtUtc.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+        <p><strong>Адреса доставки:</strong> @Model.Order.ShippingAddress</p>
+        <p><strong>Телефон:</strong> @Model.Order.PhoneNumber</p>
+    </div>
+
+    <table class="order-items-table">
+        <thead>
+            <tr><th>Товар</th><th>Ціна</th><th>К-сть</th><th>Сума</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var i in Model.Order.Items)
+        {
+            <tr>
+                <td data-label="Товар">@i.ProductNameSnapshot</td>
+                <td data-label="Ціна">@i.UnitPriceSnapshot грн</td>
+                <td data-label="К-сть">@i.Quantity</td>
+                <td data-label="Сума">@i.LineTotal грн</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <div class="order-summary">
+        <div class="summary-row"><span>Товари</span><span>@Model.Order.Subtotal грн</span></div>
+        <div class="summary-row"><span>Доставка</span><span>@(Model.Order.DeliveryFee == 0 ? "Безкоштовно" : $"{Model.Order.DeliveryFee} грн")</span></div>
+        <div class="summary-total"><span>Разом</span><span>@Model.Order.TotalAmount грн</span></div>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn-secondary" asp-page="/Orders/Index">← До списку замовлень</a>
+        <a class="btn-buy-large" asp-page="/Catalog/Index">Продовжити покупки</a>
+    </div>
+</div>

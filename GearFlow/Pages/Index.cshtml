@@ -1,10 +1,49 @@
 ﻿@page
-@model IndexModel
-@{
-    ViewData["Title"] = "Home page";
-}
+@model GearFlow.Pages.IndexModel
+@{ ViewData["Title"] = "Головна"; }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero">
+    <div class="banner-label">GEARFLOW · МАГАЗИН ТЕХНІКИ</div>
+    <h1>Техніка для роботи та гри</h1>
+    <p>Ноутбуки, смартфони, навушники та аксесуари — з доставкою по Україні.</p>
+    <div style="margin-top:10px">
+        <a asp-page="/Catalog/Index">До каталогу</a>
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <a asp-page="/Account/Register">Створити акаунт</a>
+        }
+    </div>
+</section>
+
+<div class="category-tiles">
+    <a asp-page="/Catalog/Index">💻 Ноутбуки</a>
+    <a asp-page="/Catalog/Index">📱 Смартфони</a>
+    <a asp-page="/Catalog/Index">🎧 Навушники</a>
+    <a asp-page="/Catalog/Index">🔌 Аксесуари</a>
+</div>
+
+<h2 style="width:91%;margin:35px auto 20px;">Популярне</h2>
+<div class="products-grid">
+    @foreach (var p in Model.Featured)
+    {
+        <article class="product-card">
+            <a class="product-image" asp-page="/Products/Details" asp-route-id="@p.Id">
+                <span class="product-id">#@p.Id</span>
+                <span class="product-image-icon">📦</span>
+            </a>
+            <div class="product-info">
+                <span class="product-category">@p.Category?.Name</span>
+                <a class="product-name" asp-page="/Products/Details" asp-route-id="@p.Id">@p.Name</a>
+                <div class="product-stock @(p.StockQuantity > 0 ? "stock-available" : "stock-unavailable")">
+                    @(p.StockQuantity > 0 ? $"У наявності: {p.StockQuantity}" : "Немає в наявності")
+                </div>
+                <div class="product-bottom">
+                    <div class="product-price">@p.Price грн</div>
+                    <a class="btn-buy" asp-page="/Products/Details" asp-route-id="@p.Id">
+                        @(p.StockQuantity > 0 ? "Купити" : "Деталі")
+                    </a>
+                </div>
+            </div>
+        </article>
+    }
 </div>

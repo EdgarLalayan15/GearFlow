@@ -1,0 +1,47 @@
+﻿@page "/Cart/Checkout"
+@model GearFlow.Pages.Cart.CheckoutModel
+@{ ViewData["Title"] = "Оформлення"; }
+
+<div class="checkout-page">
+    <h1 style="margin-top:0;color:var(--dark)">Оформлення замовлення</h1>
+    @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert-error">@Model.Error</div> }
+
+    <div class="checkout-layout">
+        <div class="checkout-form-block">
+            <h3>Дані для доставки</h3>
+            <form method="post">
+                <div asp-validation-summary="All" class="alert-error"></div>
+                <div class="form-field">
+                    <label asp-for="Input.ShippingAddress">Адреса доставки</label>
+                    <input asp-for="Input.ShippingAddress" placeholder="Місто, вулиця, будинок, квартира" autocomplete="street-address" />
+                    <span asp-validation-for="Input.ShippingAddress" class="field-error"></span>
+                </div>
+                <div class="form-field">
+                    <label asp-for="Input.PhoneNumber">Телефон</label>
+                    <input asp-for="Input.PhoneNumber" placeholder="+380 XX XXX XX XX" autocomplete="tel" />
+                    <span asp-validation-for="Input.PhoneNumber" class="field-error"></span>
+                </div>
+                <button type="submit" class="btn-buy-large" style="width:100%">Підтвердити замовлення</button>
+            </form>
+        </div>
+
+        <aside class="checkout-summary">
+            <h3>Ваше замовлення</h3>
+            @foreach (var r in Model.Cart.Rows)
+            {
+                <div class="summary-row"><span>@r.ProductName × @r.Quantity</span><span>@r.LineTotal грн</span></div>
+            }
+            <div class="summary-row"><span>Товари</span><span>@Model.Cart.Subtotal грн</span></div>
+            <div class="summary-row"><span>Доставка</span><span>@(Model.Cart.DeliveryFee == 0 ? "Безкоштовно" : $"{Model.Cart.DeliveryFee} грн")</span></div>
+            @if (Model.Cart.DeliveryFee > 0)
+            {
+                <div class="free-delivery-hint">До безкоштовної доставки: <strong>@(3000 - Model.Cart.Subtotal) грн</strong></div>
+            }
+            else if (Model.Cart.Subtotal > 0)
+            {
+                <div class="free-delivery-hint">🎉 Доставка безкоштовна</div>
+            }
+            <div class="summary-total"><span>До сплати</span><span>@Model.Cart.TotalAmount грн</span></div>
+        </aside>
+    </div>
+</div>

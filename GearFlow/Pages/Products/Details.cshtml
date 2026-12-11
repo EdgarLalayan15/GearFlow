@@ -1,0 +1,32 @@
+﻿@page "{id:int}"
+@model GearFlow.Pages.Products.DetailsModel
+@{ ViewData["Title"] = Model.Product!.Name; }
+
+<div class="product-page">
+    <div class="product-gallery"><span class="product-emoji-large">📦</span></div>
+    <div class="product-details">
+        <h1>@Model.Product.Name</h1>
+        <div style="margin-bottom:12px">
+            <span class="product-stock @(Model.Product.StockQuantity > 0 ? "stock-available" : "stock-unavailable")">
+                @(Model.Product.StockQuantity > 0 ? $"У наявності ({Model.Product.StockQuantity})" : "Немає в наявності")
+            </span>
+        </div>
+        <div class="product-price-large">@Model.Product.Price грн</div>
+        @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert-error">@Model.Error</div> }
+        @if (Model.Product.StockQuantity > 0)
+        {
+            <form method="post" class="buy-form">
+                <div class="qty-block">
+                    <label>Кількість</label>
+                    <input name="quantity" type="number" min="1" max="20" value="1" />
+                </div>
+                <button type="submit" class="btn-buy-large">Купити</button>
+            </form>
+        }
+        <div class="product-description">
+            <h3>Опис</h3>
+            <p>@Model.Product.Description</p>
+            <p><strong>Категорія:</strong> @Model.Product.Category?.Name</p>
+        </div>
+    </div>
+</div>

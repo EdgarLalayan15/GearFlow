@@ -1,0 +1,30 @@
+﻿@page
+@model GearFlow.Pages.Admin.Categories.IndexModel
+@{ ViewData["Title"] = "Категорії"; }
+<div class="admin-page">
+    <h1>Категорії</h1>
+    @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert-error">@Model.Error</div> }
+    <form class="admin-form-inline" method="post" asp-page-handler="Add">
+        <input name="name" placeholder="Назва" required minlength="2" maxlength="60" />
+        <input name="description" placeholder="Опис" maxlength="250" />
+        <button type="submit" class="btn-primary">Створити</button>
+    </form>
+    <table class="admin-table">
+        <thead><tr><th>#</th><th>Назва</th><th>Опис</th><th>Товарів</th><th>Дії</th></tr></thead>
+        <tbody>
+        @foreach (var c in Model.Categories)
+        {
+            <tr>
+                <td>@c.Id</td><td>@c.Name</td><td>@c.Description</td><td>@c.Products.Count</td>
+                <td>
+                    @if (c.Products.Count == 0)
+                    {
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@c.Id" style="display:inline"><button type="submit" class="btn-danger">Видалити</button></form>
+                    }
+                    else { <span class="badge">є товари</span> }
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

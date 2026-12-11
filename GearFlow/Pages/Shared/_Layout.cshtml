@@ -1,52 +1,76 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - GearFlow</title>
-    <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <title>@ViewData["Title"] — GearFlow</title>
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/GearFlow.styles.css" asp-append-version="true" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">GearFlow</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+    <header class="shop-header">
+        <a class="shop-logo" asp-page="/Index">
+            <span class="logo-icon">◈</span>
+            <span>GearFlow</span>
+        </a>
+
+        <form class="search-box" method="get" asp-page="/Catalog/Index">
+            <input name="searchText" placeholder="Пошук товарів..." autocomplete="off" />
+            <button type="submit">Знайти</button>
+        </form>
+
+        <nav class="shop-nav">
+            <a asp-page="/Index">Головна</a>
+            <a asp-page="/Catalog/Index">Каталог</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Orders/Index">Мої замовлення</a>
+            }
+            @if (User.IsInRole(RoleNames.Admin))
+            {
+                <a asp-page="/Admin/Index">Адмін</a>
+            }
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form method="post" asp-page="/Account/Logout" style="margin:0;display:inline">
+                    <button type="submit" class="btn-link" style="font-size:14px">Вийти</button>
+                </form>
+            }
+            else
+            {
+                <a asp-page="/Account/Login">Вхід</a>
+                <a asp-page="/Account/Register">Реєстрація</a>
+            }
         </nav>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="header-cart" asp-page="/Cart/Index">🛒 Кошик</a>
+        }
+        else
+        {
+            <a class="header-cart" asp-page="/Account/Register">Створити акаунт</a>
+        }
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - GearFlow - <a asp-area="" asp-page="/Privacy">Privacy</a>
+    @RenderBody()
+
+    <footer class="shop-footer">
+        <div>
+            <div class="footer-logo">◈ GearFlow</div>
+            <div style="color:#b6dcc6;font-size:13px;margin-top:6px">Магазин комп'ютерної техніки</div>
         </div>
+        <div class="footer-links">
+            <a asp-page="/Catalog/Index">Каталог</a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a asp-page="/Orders/Index">Мої замовлення</a>
+            }
+            else
+            {
+                <a asp-page="/Account/Login">Вхід</a>
+            }
+        </div>
+        <div style="color:#b6dcc6;font-size:13px">© @DateTime.Now.Year GearFlow</div>
     </footer>
-
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
-
-    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
