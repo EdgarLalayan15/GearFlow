@@ -1,4 +1,5 @@
-﻿using GearFlow.Constants;
+// Проверка формы и создание товара.
+using GearFlow.Constants;
 using GearFlow.InputModels;
 using GearFlow.Interfaces;
 using GearFlow.Models;

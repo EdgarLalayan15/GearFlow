@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Проверка учётных данных и вход пользователя.
+using System.ComponentModel.DataAnnotations;
 using GearFlow.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -15,7 +16,6 @@ public class LoginInput
     [Required(ErrorMessage = "Введіть пароль.")]
     public string Password { get; set; } = "";
 }
-
 public class LoginModel : PageModel
 {
     private readonly SignInManager<ApplicationUser> signIn;

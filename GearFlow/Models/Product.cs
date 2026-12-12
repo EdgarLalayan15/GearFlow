@@ -1,7 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Товар, цена, остаток и состояние публикации.
+using System.ComponentModel.DataAnnotations;
 
 namespace GearFlow.Models;
-
 public class Product
 {
     public int Id { get; set; }

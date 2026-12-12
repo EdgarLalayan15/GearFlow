@@ -1,7 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Строка корзины пользователя.
+using System.ComponentModel.DataAnnotations;
 
 namespace GearFlow.Models;
-
 public class CartItem
 {
     public int Id { get; set; }

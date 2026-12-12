@@ -1,4 +1,5 @@
-﻿using GearFlow.Data;
+// Административные операции с товарами и категориями.
+using GearFlow.Data;
 using GearFlow.InputModels;
 using GearFlow.Interfaces;
 using GearFlow.Models;
@@ -6,7 +7,6 @@ using GearFlow.Models.Results;
 using Microsoft.EntityFrameworkCore;
 
 namespace GearFlow.Services;
-
 public class AdminProductService : IAdminProductService
 {
     private readonly ApplicationDbContext db;
@@ -42,19 +42,19 @@ public class AdminProductService : IAdminProductService
         return OperationResult.Ok();
     }
 
-    public async Task<OperationResult> UpdateAsync(ProductInputModel input)
+    public async Task<OperationResult> UpdateAsync(int productId, ProductInputModel inputModel)
     {
-        var p = await db.Products.FirstOrDefaultAsync(x => x.Id == input.Id);
+        var p = await db.Products.FirstOrDefaultAsync(x => x.Id == productId);
         if (p == null) return OperationResult.Fail("Товар не знайдено.");
-        if (!await db.Categories.AnyAsync(c => c.Id == input.CategoryId))
+        if (!await db.Categories.AnyAsync(c => c.Id == inputModel.CategoryId))
             return OperationResult.Fail("Категорію не знайдено.");
-        p.CategoryId = input.CategoryId;
-        p.Name = input.Name.Trim();
-        p.Description = input.Description.Trim();
-        p.Price = input.Price;
-        p.StockQuantity = input.StockQuantity;
-        p.ImageUrl = input.ImageUrl;
-        p.IsActive = input.IsActive;
+        p.CategoryId = inputModel.CategoryId;
+        p.Name = inputModel.Name.Trim();
+        p.Description = inputModel.Description.Trim();
+        p.Price = inputModel.Price;
+        p.StockQuantity = inputModel.StockQuantity;
+        p.ImageUrl = inputModel.ImageUrl;
+        p.IsActive = inputModel.IsActive;
         await db.SaveChangesAsync();
         return OperationResult.Ok();
     }

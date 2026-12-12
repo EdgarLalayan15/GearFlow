@@ -1,4 +1,5 @@
-﻿using GearFlow.Constants;
+// Обработчики создания категорий и удаления пустых категорий.
+using GearFlow.Constants;
 using GearFlow.Interfaces;
 using GearFlow.Models;
 using Microsoft.AspNetCore.Authorization;

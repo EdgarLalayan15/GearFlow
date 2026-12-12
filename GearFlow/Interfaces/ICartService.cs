@@ -1,8 +1,8 @@
-﻿using GearFlow.Models.Results;
+// Контракт операций с корзиной пользователя.
+using GearFlow.Models.Results;
 using GearFlow.ViewModels;
 
 namespace GearFlow.Interfaces;
-
 public interface ICartService
 {
     Task<CartViewModel> GetCartAsync(string userId);

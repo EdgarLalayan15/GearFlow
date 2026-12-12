@@ -1,5 +1,7 @@
-﻿using System.Security.Claims;
+// Обработчики просмотра и изменения корзины.
+using System.Security.Claims;
 using GearFlow.Interfaces;
+using GearFlow.Models.Results;
 using GearFlow.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -10,31 +12,54 @@ namespace GearFlow.Pages.Cart;
 [Authorize]
 public class IndexModel : PageModel
 {
-    private readonly ICartService cart;
-    public IndexModel(ICartService cart) { this.cart = cart; }
-    public CartViewModel Cart { get; private set; } = new();
-    public string? Error { get; private set; }
-    private string Uid => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+    private readonly ICartService cartService;
 
-    public async Task OnGetAsync() { Cart = await cart.GetCartAsync(Uid); }
-
-    public async Task<IActionResult> OnPostUpdateAsync(int id, int quantity)
+    public IndexModel(ICartService cartService)
     {
-        var r = await cart.UpdateQuantityAsync(Uid, id, quantity);
-        if (!r.Success) Error = r.Error;
-        Cart = await cart.GetCartAsync(Uid);
-        return Page();
+        this.cartService = cartService;
     }
 
-    public async Task<IActionResult> OnPostRemoveAsync(int id)
+    public CartViewModel Cart { get; private set; } = new();
+
+    private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+    public async Task OnGetAsync()
     {
-        await cart.RemoveItemAsync(Uid, id);
-        return RedirectToPage("/Cart/Index");
+        Cart = await cartService.GetCartAsync(UserId);
+    }
+
+    public async Task<IActionResult> OnPostAddAsync(int productId, int quantity)
+    {
+        var result = await cartService.AddItemAsync(UserId, productId, quantity);
+        SetMessage(result, "Товар додано до кошика.");
+        return RedirectToPage("/Catalog/Index");
+    }
+
+    public async Task<IActionResult> OnPostUpdateAsync(int cartItemId, int quantity)
+    {
+        var result = await cartService.UpdateQuantityAsync(UserId, cartItemId, quantity);
+        SetMessage(result, "Кількість товару змінено.");
+        return RedirectToPage();
+    }
+
+    public async Task<IActionResult> OnPostRemoveAsync(int cartItemId)
+    {
+        var result = await cartService.RemoveItemAsync(UserId, cartItemId);
+        SetMessage(result, "Товар видалено з кошика.");
+        return RedirectToPage();
     }
 
     public async Task<IActionResult> OnPostClearAsync()
     {
-        await cart.ClearAsync(Uid);
-        return RedirectToPage("/Cart/Index");
+        var result = await cartService.ClearAsync(UserId);
+        SetMessage(result, "Кошик очищено.");
+        return RedirectToPage();
+    }
+
+    private void SetMessage(OperationResult result, string successMessage)
+    {
+        TempData["Message"] = result.Success
+            ? successMessage
+            : result.Error ?? "Не вдалося оновити кошик.";
     }
 }

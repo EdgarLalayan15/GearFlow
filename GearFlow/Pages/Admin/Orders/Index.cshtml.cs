@@ -1,4 +1,5 @@
-﻿using GearFlow.Constants;
+// Загрузка всех заказов и обработка смены статуса.
+using GearFlow.Constants;
 using GearFlow.Interfaces;
 using GearFlow.Models;
 using GearFlow.Models.Enums;

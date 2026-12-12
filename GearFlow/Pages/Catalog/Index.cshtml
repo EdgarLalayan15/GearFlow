@@ -1,40 +1,56 @@
-﻿@page
+@* Каталог: фильтры поиска и карточки товаров. *@
+@page
 @model GearFlow.Pages.Catalog.IndexModel
-@{ ViewData["Title"] = "Каталог"; }
+@{ ViewData["Title"] = "Каталог техніки"; }
 
-<section class="hero" style="min-height:auto;padding:30px 40px">
-    <div class="banner-label">КАТАЛОГ</div>
-    <h1 style="font-size:28px;margin:8px 0">Обери свою техніку</h1>
-    <p>Фільтр за категорією, наявністю та сортуванням.</p>
+<section class="hero">
+    <h1>GearFlow — магазин техніки</h1>
+    <p>Комп'ютери, смартфони, комплектуючі та аксесуари.</p>
 </section>
 
-<form method="get" class="filter-panel" style="width:91%;margin:0 auto 25px">
-    <input name="searchText" value="@Model.SearchText" placeholder="Пошук за назвою" style="flex:1;min-width:180px" />
-    <select name="categoryId">
-        <option value="">Усі категорії</option>
-        @foreach (var c in Model.Categories)
-        {
-            <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option>
-        }
-    </select>
-    <select name="sortBy">
-        <option value="name" selected="@(Model.SortBy == "name")">За назвою</option>
-        <option value="price_asc" selected="@(Model.SortBy == "price_asc")">Ціна ↑</option>
-        <option value="price_desc" selected="@(Model.SortBy == "price_desc")">Ціна ↓</option>
-    </select>
-    <label style="display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text)">
+<form method="get" class="filter-panel" style="width:91%;margin:18px auto">
+    <div>
+        <label for="searchText">Пошук товарів</label>
+        <input id="searchText" name="searchText" value="@Model.Search"
+               placeholder="Введіть назву товару..." style="max-width:300px" />
+    </div>
+    <div>
+        <label for="categoryId">Категорія</label>
+        <select id="categoryId" name="categoryId">
+            <option value="">Усі категорії</option>
+            @foreach (var category in Model.Categories)
+            {
+                <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+            }
+        </select>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px">
         <input type="checkbox" name="onlyInStock" value="true" checked="@Model.OnlyInStock" style="width:auto" />
         Тільки в наявності
     </label>
-    <button type="submit">Знайти</button>
+    <div>
+        <label for="sortBy">Сортування</label>
+        <select id="sortBy" name="sortBy">
+            <option value="name" selected="@(Model.SortBy == "name")">За назвою</option>
+            <option value="price_asc" selected="@(Model.SortBy == "price_asc")">Спочатку дешевші</option>
+            <option value="price_desc" selected="@(Model.SortBy == "price_desc")">Спочатку дорожчі</option>
+        </select>
+    </div>
+    <button type="submit">Застосувати</button>
+    <a class="btn-secondary" asp-page="/Catalog/Index">Скинути</a>
 </form>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="free-delivery-hint" role="status" style="width:91%;margin:0 auto 18px">@message</div>
+}
 
 <div class="catalog-heading">
     <h2>Товари</h2>
-    <div style="color:var(--text);font-size:14px">Знайдено: <strong>@Model.Products.Count</strong></div>
+    <div style="color:var(--text);font-size:14px">Знайдено: <strong>@Model.Records.Count</strong></div>
 </div>
 
-@if (Model.Products.Count == 0)
+@if (!Model.Records.Any())
 {
     <div class="empty-catalog" style="width:91%;margin:0 auto 50px">
         <div style="font-size:50px">🔎</div>
@@ -46,24 +62,40 @@
 else
 {
     <div class="products-grid">
-        @foreach (var p in Model.Products)
+        @foreach (var record in Model.Records)
         {
             <article class="product-card">
-                <a class="product-image" asp-page="/Products/Details" asp-route-id="@p.Id">
-                    <span class="product-id">#@p.Id</span>
-                    <span class="product-image-icon">📦</span>
+                <a class="product-image" asp-page="/Products/Details" asp-route-id="@record.Id">
+                    <span class="product-id">#@record.Id</span>
+                    @if (!string.IsNullOrWhiteSpace(record.ImageUrl))
+                    {
+                        <img src="@record.ImageUrl" alt="@record.Name" />
+                    }
+                    else
+                    {
+                        <span class="product-image-icon">📦</span>
+                    }
                 </a>
                 <div class="product-info">
-                    <span class="product-category">@p.Category?.Name</span>
-                    <a class="product-name" asp-page="/Products/Details" asp-route-id="@p.Id">@p.Name</a>
-                    <div class="product-stock @(p.StockQuantity > 0 ? "stock-available" : "stock-unavailable")">
-                        @(p.StockQuantity > 0 ? $"У наявності: {p.StockQuantity}" : "Немає в наявності")
+                    <span class="product-category">@record.Category?.Name</span>
+                    <a class="product-name" asp-page="/Products/Details" asp-route-id="@record.Id">@record.Name</a>
+                    <div class="product-stock @(record.StockQuantity > 0 ? "stock-available" : "stock-unavailable")">
+                        @(record.StockQuantity > 0 ? $"Залишок: {record.StockQuantity}" : "Немає в наявності")
                     </div>
                     <div class="product-bottom">
-                        <div class="product-price">@p.Price грн</div>
-                        <a class="btn-buy" asp-page="/Products/Details" asp-route-id="@p.Id">
-                            @(p.StockQuantity > 0 ? "Купити" : "Деталі")
-                        </a>
+                        <div class="product-price">@record.Price.ToString("N2") грн</div>
+                        @if (record.StockQuantity > 0)
+                        {
+                            <form method="post" asp-page="/Cart/Index" asp-page-handler="Add">
+                                <input type="hidden" name="productId" value="@record.Id" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn-buy">🛒 У кошик</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <span class="disabled-button">Немає в наявності</span>
+                        }
                     </div>
                 </div>
             </article>

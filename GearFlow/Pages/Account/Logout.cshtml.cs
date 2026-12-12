@@ -1,10 +1,10 @@
-﻿using GearFlow.Models;
+// Завершение сессии пользователя.
+using GearFlow.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace GearFlow.Pages.Account;
-
 public class LogoutModel : PageModel
 {
     private readonly SignInManager<ApplicationUser> signIn;

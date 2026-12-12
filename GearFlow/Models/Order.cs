@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Данные заказа и его суммы.
+using System.ComponentModel.DataAnnotations;
 using GearFlow.Models.Enums;
 
 namespace GearFlow.Models;
-
 public class Order
 {
     public int Id { get; set; }

@@ -1,9 +1,9 @@
-﻿using GearFlow.Interfaces;
+// Загрузка данных для главной страницы.
+using GearFlow.Interfaces;
 using GearFlow.Models;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace GearFlow.Pages;
-
 public class IndexModel : PageModel
 {
     private readonly IProductService products;

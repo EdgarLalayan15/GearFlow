@@ -1,7 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Поля товара для форм администратора и их проверки.
+using System.ComponentModel.DataAnnotations;
 
 namespace GearFlow.InputModels;
-
 public class ProductInputModel
 {
     public int Id { get; set; }

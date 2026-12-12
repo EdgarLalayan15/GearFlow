@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+// Проверка формы и вызов сервиса оформления заказа.
+using System.Security.Claims;
 using GearFlow.InputModels;
 using GearFlow.Interfaces;
 using GearFlow.ViewModels;
@@ -6,14 +7,14 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace GearFlow.Pages.Cart;
+namespace GearFlow.Pages.Checkout;
 
 [Authorize]
-public class CheckoutModel : PageModel
+public class IndexModel : PageModel
 {
     private readonly ICartService cartService;
     private readonly ICheckoutService checkoutService;
-    public CheckoutModel(ICartService cartService, ICheckoutService checkoutService)
+    public IndexModel(ICartService cartService, ICheckoutService checkoutService)
     {
         this.cartService = cartService;
         this.checkoutService = checkoutService;
@@ -32,7 +33,7 @@ public class CheckoutModel : PageModel
         if (Cart.Rows.Count == 0) { Error = "Кошик порожній."; return Page(); }
         if (!ModelState.IsValid) return Page();
 
-        var result = await checkoutService.CheckoutAsync(Uid, Input);
+        var result = await checkoutService.PlaceOrderAsync(Uid, Input);
         if (!result.Success) { Error = result.Error; return Page(); }
         return RedirectToPage("/Orders/Details", new { id = result.OrderId });
     }

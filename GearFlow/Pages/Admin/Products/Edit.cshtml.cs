@@ -1,4 +1,5 @@
-﻿using GearFlow.Constants;
+// Загрузка и сохранение изменений товара.
+using GearFlow.Constants;
 using GearFlow.InputModels;
 using GearFlow.Interfaces;
 using GearFlow.Models;
@@ -30,10 +31,10 @@ public class EditModel : PageModel
         return Page();
     }
 
-    public async Task<IActionResult> OnPostAsync()
+    public async Task<IActionResult> OnPostAsync(int id)
     {
         if (!ModelState.IsValid) { Categories = await admin.GetCategoriesAsync(); return Page(); }
-        var r = await admin.UpdateAsync(Input);
+        var r = await admin.UpdateAsync(id, Input);
         if (!r.Success) { ModelState.AddModelError("", r.Error!); Categories = await admin.GetCategoriesAsync(); return Page(); }
         return RedirectToPage("/Admin/Products/Index");
     }

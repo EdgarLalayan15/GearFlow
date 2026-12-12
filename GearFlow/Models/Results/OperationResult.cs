@@ -1,5 +1,5 @@
-﻿namespace GearFlow.Models.Results;
-
+// Результат операции сервиса.
+namespace GearFlow.Models.Results;
 public class OperationResult
 {
     public bool Success { get; init; }

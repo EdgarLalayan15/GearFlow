@@ -1,7 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Категория каталога и связанные товары.
+using System.ComponentModel.DataAnnotations;
 
 namespace GearFlow.Models;
-
 public class Category
 {
     public int Id { get; set; }

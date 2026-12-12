@@ -1,4 +1,5 @@
-﻿using GearFlow.Data;
+// Оформление заказа, расчёты и списание остатков в транзакции.
+using GearFlow.Data;
 using GearFlow.InputModels;
 using GearFlow.Interfaces;
 using GearFlow.Models;
@@ -7,7 +8,6 @@ using GearFlow.Models.Results;
 using Microsoft.EntityFrameworkCore;
 
 namespace GearFlow.Services;
-
 public class CheckoutService : ICheckoutService
 {
     private const decimal FreeDeliveryThreshold = 3000m;
@@ -16,19 +16,19 @@ public class CheckoutService : ICheckoutService
     private readonly ApplicationDbContext db;
     public CheckoutService(ApplicationDbContext db) { this.db = db; }
 
-    public async Task<CheckoutResult> CheckoutAsync(string userId, CheckoutInputModel input)
+    public async Task<CheckoutResult> PlaceOrderAsync(string userId, CheckoutInputModel inputModel)
     {
         if (string.IsNullOrWhiteSpace(userId)) return CheckoutResult.Fail("Потрібен вхід.");
 
         await using var tx = await db.Database.BeginTransactionAsync();
         try
         {
-            // Шаг 2: CartItem + Product
+            // Корзина загружается вместе с товарами.
             var cart = await db.CartItems.Include(c => c.Product)
                 .Where(c => c.UserID == userId).ToListAsync();
             if (cart.Count == 0) return CheckoutResult.Fail("Кошик порожній.");
 
-            // Шаг 3: повторная проверка остатков и активности
+            // Перед оформлением повторно проверяются активность и остатки.
             foreach (var item in cart)
             {
                 if (item.Product == null || !item.Product.IsActive)
@@ -37,19 +37,19 @@ public class CheckoutService : ICheckoutService
                     return CheckoutResult.Fail($"Недостатньо на складі: {item.Product.Name} (залишок {item.Product.StockQuantity}).");
             }
 
-            // Шаги 4–5: subtotal и deliveryFee
+            // Стоимость товаров и доставки рассчитывается на сервере.
             var subtotal = cart.Sum(c => c.Product!.Price * c.Quantity);
             var deliveryFee = subtotal >= FreeDeliveryThreshold ? 0m : DeliveryFeeAmount;
             var total = subtotal + deliveryFee;
 
-            // Шаг 6: Order + OrderItem (snapshots)
+            // В заказ сохраняются снимки названий и цен.
             var order = new Order
             {
                 UserId = userId,
                 OrderNumber = GenerateOrderNumber(),
                 CreatedAtUtc = DateTime.UtcNow,
-                ShippingAddress = input.ShippingAddress.Trim(),
-                PhoneNumber = input.PhoneNumber.Trim(),
+                ShippingAddress = inputModel.ShippingAddress.Trim(),
+                PhoneNumber = inputModel.PhoneNumber.Trim(),
                 Status = OrderStatus.New,
                 Subtotal = subtotal,
                 DeliveryFee = deliveryFee,
@@ -66,14 +66,14 @@ public class CheckoutService : ICheckoutService
                     Quantity = item.Quantity,
                     LineTotal = item.Product.Price * item.Quantity
                 });
-                // Шаг 7: уменьшение остатка
+                // Купленное количество списывается со склада.
                 item.Product.StockQuantity -= item.Quantity;
             }
 
             db.Orders.Add(order);
             db.CartItems.RemoveRange(cart);
 
-            // Шаг 8: SaveChanges + commit
+            // Заказ и очистка корзины фиксируются одной транзакцией.
             await db.SaveChangesAsync();
             await tx.CommitAsync();
 

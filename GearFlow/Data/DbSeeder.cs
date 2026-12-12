@@ -1,10 +1,10 @@
-﻿using GearFlow.Constants;
+// Начальные роли и демонстрационные данные для локального запуска.
+using GearFlow.Constants;
 using GearFlow.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace GearFlow.Data;
-
 public static class DbSeeder
 {
     public static async Task SeedAsync(IServiceProvider sp)

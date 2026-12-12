@@ -1,5 +1,5 @@
-﻿namespace GearFlow.Models;
-
+// Строка заказа со снимком названия и цены товара.
+namespace GearFlow.Models;
 public class OrderItem
 {
     public int Id { get; set; }

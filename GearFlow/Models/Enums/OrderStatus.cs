@@ -1,5 +1,5 @@
-﻿namespace GearFlow.Models.Enums;
-
+// Статусы заказа.
+namespace GearFlow.Models.Enums;
 public enum OrderStatus
 {
     New = 0,

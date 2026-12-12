@@ -1,5 +1,6 @@
-﻿namespace GearFlow.ViewModels;
+namespace GearFlow.ViewModels;
 
+// Эту модель строки отдает странице корзины для вывода.
 public class CartRowViewModel
 {
     public int CartItemId { get; init; }

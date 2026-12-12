@@ -1,4 +1,5 @@
-﻿using GearFlow.Constants;
+// Загрузка сводных данных административной страницы.
+using GearFlow.Constants;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 

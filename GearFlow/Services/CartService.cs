@@ -1,4 +1,5 @@
-﻿using GearFlow.Data;
+// Логика корзины и проверки владельца её строк.
+using GearFlow.Data;
 using GearFlow.Interfaces;
 using GearFlow.Models;
 using GearFlow.Models.Results;
@@ -6,7 +7,6 @@ using GearFlow.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace GearFlow.Services;
-
 public class CartService : ICartService
 {
     private readonly ApplicationDbContext db;

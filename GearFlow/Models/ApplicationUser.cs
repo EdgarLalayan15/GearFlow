@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Профиль пользователя поверх ASP.NET Core Identity.
+using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity;
 
 namespace GearFlow.Models;
-
 public class ApplicationUser : IdentityUser
 {
     [Required, StringLength(80, MinimumLength = 2)]

@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Создание пользователя Identity и назначение роли Customer.
+using System.ComponentModel.DataAnnotations;
 using GearFlow.Constants;
 using GearFlow.Models;
 using Microsoft.AspNetCore.Identity;
@@ -24,7 +25,6 @@ public class RegisterInput
     [Compare(nameof(Password), ErrorMessage = "Паролі не співпадають.")]
     public string ConfirmPassword { get; set; } = "";
 }
-
 public class RegisterModel : PageModel
 {
     private readonly UserManager<ApplicationUser> users;

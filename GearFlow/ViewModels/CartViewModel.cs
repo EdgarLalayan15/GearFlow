@@ -1,5 +1,6 @@
-﻿namespace GearFlow.ViewModels;
+namespace GearFlow.ViewModels;
 
+// Сборка строк, корзин и считется итог на сервере.
 public class CartViewModel
 {
     public IReadOnlyList<CartRowViewModel> Rows { get; init; } = Array.Empty<CartRowViewModel>();

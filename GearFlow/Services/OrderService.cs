@@ -1,4 +1,5 @@
-﻿using GearFlow.Data;
+// Чтение заказов и проверка переходов между статусами.
+using GearFlow.Data;
 using GearFlow.Interfaces;
 using GearFlow.Models;
 using GearFlow.Models.Enums;
@@ -6,17 +7,16 @@ using GearFlow.Models.Results;
 using Microsoft.EntityFrameworkCore;
 
 namespace GearFlow.Services;
-
 public class OrderService : IOrderService
 {
     private readonly ApplicationDbContext db;
     public OrderService(ApplicationDbContext db) { this.db = db; }
 
-    public async Task<IReadOnlyList<Order>> GetMyOrdersAsync(string userId) =>
+    public async Task<IReadOnlyList<Order>> GetUserOrdersAsync(string userId) =>
         await db.Orders.Include(o => o.Items).Where(o => o.UserId == userId)
             .OrderByDescending(o => o.CreatedAtUtc).ToListAsync();
 
-    public async Task<Order?> GetOrderAsync(int orderId, string userId) =>
+    public async Task<Order?> GetUserOrderDetailsAsync(string userId, int orderId) =>
         await db.Orders.Include(o => o.Items)
             .FirstOrDefaultAsync(o => o.Id == orderId && o.UserId == userId);
 

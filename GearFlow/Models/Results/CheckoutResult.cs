@@ -1,5 +1,5 @@
-﻿namespace GearFlow.Models.Results;
-
+// Результат оформления заказа.
+namespace GearFlow.Models.Results;
 public class CheckoutResult
 {
     public bool Success { get; init; }

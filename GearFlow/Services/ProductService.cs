@@ -1,10 +1,10 @@
-﻿using GearFlow.Data;
+// Поиск и чтение активных товаров каталога.
+using GearFlow.Data;
 using GearFlow.Interfaces;
 using GearFlow.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace GearFlow.Services;
-
 public class ProductService : IProductService
 {
     private readonly ApplicationDbContext db;

@@ -1,7 +1,7 @@
-﻿using System.ComponentModel.DataAnnotations;
+// Поля оформления заказа и их проверки.
+using System.ComponentModel.DataAnnotations;
 
 namespace GearFlow.InputModels;
-
 public class CheckoutInputModel
 {
     [Required(ErrorMessage = "Вкажіть адресу доставки.")]

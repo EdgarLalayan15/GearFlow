@@ -1,9 +1,9 @@
-﻿using GearFlow.Models;
+// Контекст EF Core: таблицы магазина, индексы и связи.
+using GearFlow.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace GearFlow.Data;
-
 public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }

@@ -1,4 +1,5 @@
-﻿using GearFlow.Constants;
+// Обработчики списка товаров администратора.
+using GearFlow.Constants;
 using GearFlow.Interfaces;
 using GearFlow.Models;
 using Microsoft.AspNetCore.Authorization;

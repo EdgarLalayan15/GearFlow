@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+// Загрузка заказа с проверкой его владельца.
+using System.Security.Claims;
 using GearFlow.Interfaces;
 using GearFlow.Models;
 using Microsoft.AspNetCore.Authorization;
@@ -15,7 +16,7 @@ public class DetailsModel : PageModel
     public Order? Order { get; private set; }
     public async Task<IActionResult> OnGetAsync(int id)
     {
-        Order = await orders.GetOrderAsync(id, User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+        Order = await orders.GetUserOrderDetailsAsync(User.FindFirstValue(ClaimTypes.NameIdentifier)!, id);
         if (Order == null) return NotFound();
         return Page();
     }

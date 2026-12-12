@@ -1,11 +1,11 @@
-﻿using System.Security.Claims;
+// Загрузка карточки товара и обработка добавления в корзину.
+using System.Security.Claims;
 using GearFlow.Interfaces;
 using GearFlow.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace GearFlow.Pages.Products;
-
 public class DetailsModel : PageModel
 {
     private readonly IProductService products;
