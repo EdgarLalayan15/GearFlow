@@ -14,8 +14,15 @@ builder.Services.AddDbContext<ApplicationDbContext>(o =>
 builder.Services.AddIdentity<ApplicationUser, IdentityRole>(o =>
 {
     o.Password.RequiredLength = 6;
+    o.Password.RequireDigit = true;
+    o.Password.RequireUppercase = false;
+    o.Password.RequireLowercase = false;
     o.Password.RequireNonAlphanumeric = false;
     o.User.RequireUniqueEmail = true;
+
+    o.Lockout.AllowedForNewUsers = true;
+    o.Lockout.MaxFailedAccessAttempts = 5;
+    o.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(10);
 })
 .AddEntityFrameworkStores<ApplicationDbContext>()
 .AddDefaultTokenProviders();
@@ -24,6 +31,10 @@ builder.Services.ConfigureApplicationCookie(o =>
 {
     o.LoginPath = "/Account/Login";
     o.AccessDeniedPath = "/Account/Denied";
+    o.Cookie.HttpOnly = true;
+    o.Cookie.SameSite = SameSiteMode.Lax;
+    o.SlidingExpiration = true;
+    o.ExpireTimeSpan = TimeSpan.FromHours(8);
 });
 
 builder.Services.AddAuthorization();

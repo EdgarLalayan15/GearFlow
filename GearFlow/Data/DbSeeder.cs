@@ -13,21 +13,55 @@ public static class DbSeeder
         var roleMgr = sp.GetRequiredService<RoleManager<IdentityRole>>();
         var userMgr = sp.GetRequiredService<UserManager<ApplicationUser>>();
 
-        if (!await roleMgr.RoleExistsAsync(RoleNames.Admin))
-            await roleMgr.CreateAsync(new IdentityRole(RoleNames.Admin));
-        if (!await roleMgr.RoleExistsAsync(RoleNames.Customer))
-            await roleMgr.CreateAsync(new IdentityRole(RoleNames.Customer));
+        var configuration = sp.GetRequiredService<IConfiguration>();
 
-        var adminEmail = "admin@gearflow.local";
-        if (await userMgr.FindByEmailAsync(adminEmail) == null)
+        foreach (var roleName in new[] { RoleNames.Admin, RoleNames.Customer })
         {
-            var admin = new ApplicationUser
+            if (!await roleMgr.RoleExistsAsync(roleName))
             {
-                UserName = adminEmail, Email = adminEmail,
-                FullName = "Адміністратор", EmailConfirmed = true
-            };
-            await userMgr.CreateAsync(admin, "Admin123!");
-            await userMgr.AddToRoleAsync(admin, RoleNames.Admin);
+                var roleResult = await roleMgr.CreateAsync(new IdentityRole(roleName));
+                if (!roleResult.Succeeded)
+                    throw new InvalidOperationException(
+                        $"Не вдалося створити роль {roleName}: " +
+                        string.Join(", ", roleResult.Errors.Select(e => e.Description)));
+            }
+        }
+
+        // Администратор создаётся при заданных локально настройках.
+        var adminEmail = configuration["GearFlow:Admin:Email"];
+        var adminPassword = configuration["GearFlow:Admin:Password"];
+
+        if (!string.IsNullOrWhiteSpace(adminEmail) &&
+            !string.IsNullOrWhiteSpace(adminPassword))
+        {
+            adminEmail = adminEmail.Trim().ToLowerInvariant();
+            var admin = await userMgr.FindByEmailAsync(adminEmail);
+
+            if (admin == null)
+            {
+                admin = new ApplicationUser
+                {
+                    UserName = adminEmail,
+                    Email = adminEmail,
+                    FullName = "Адміністратор",
+                    EmailConfirmed = true
+                };
+
+                var createResult = await userMgr.CreateAsync(admin, adminPassword);
+                if (!createResult.Succeeded)
+                    throw new InvalidOperationException(
+                        "Не вдалося створити Admin: " +
+                        string.Join(", ", createResult.Errors.Select(e => e.Description)));
+            }
+
+            if (!await userMgr.IsInRoleAsync(admin, RoleNames.Admin))
+            {
+                var roleResult = await userMgr.AddToRoleAsync(admin, RoleNames.Admin);
+                if (!roleResult.Succeeded)
+                    throw new InvalidOperationException(
+                        "Не вдалося призначити роль Admin: " +
+                        string.Join(", ", roleResult.Errors.Select(e => e.Description)));
+            }
         }
 
         if (!await db.Categories.AnyAsync())

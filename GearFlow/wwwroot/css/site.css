@@ -460,3 +460,76 @@ h2, .catalog-heading { color: var(--dark); font-weight: 800; }
 @media (max-width: 380px) {
     .products-grid { grid-template-columns: 1fr; }
 }
+
+/*Если тут что то не так бейте Максима*/
+/* Повідомлення про успішні дії облікового запису */
+.alert-success {
+    background: #e7f7ed;
+    color: #176b3a;
+    border: 1px solid #a8dfba;
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+}
+
+/* Сторінки входу та реєстрації */
+.form-page {
+    width: 92%;
+    max-width: 540px;
+    margin: 48px auto;
+    padding: 0;
+}
+
+    .form-page h1 {
+        margin: 0 0 22px;
+        color: var(--dark);
+        font-size: 32px;
+        font-weight: 800;
+        text-align: center;
+    }
+
+.form-card {
+    width: 100%;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+    .form-card .form-field {
+        margin-bottom: 18px;
+    }
+
+    .form-card .btn-primary {
+        width: 100%;
+        min-height: 46px;
+        margin-top: 4px;
+    }
+
+    .form-card .link-secondary {
+        display: block;
+        margin-top: 18px;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+.validation-summary-valid {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .form-page {
+        width: 92%;
+        margin: 28px auto;
+    }
+
+    .form-card {
+        padding: 22px 18px;
+    }
+
+    .form-page h1 {
+        font-size: 27px;
+    }
+}

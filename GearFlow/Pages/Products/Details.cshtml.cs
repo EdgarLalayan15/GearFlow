@@ -24,7 +24,11 @@ public class DetailsModel : PageModel
 
     public async Task<IActionResult> OnPostAsync(int id, int quantity)
     {
-        if (User.Identity?.IsAuthenticated != true) return RedirectToPage("/Account/Login");
+        if (User.Identity?.IsAuthenticated != true)
+        {
+            var returnUrl = Url.Page("/Products/Details", new { id });
+            return RedirectToPage("/Account/Login", new { ReturnUrl = returnUrl });
+        }
         Product = await products.GetDetailsAsync(id);
         if (Product == null) return NotFound();
         var uid = User.FindFirstValue(ClaimTypes.NameIdentifier)!;

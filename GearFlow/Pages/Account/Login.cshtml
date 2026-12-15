@@ -4,7 +4,12 @@
 @{ ViewData["Title"] = "Вхід"; }
 <div class="form-page">
     <h1>Вхід</h1>
+    @if (TempData["SuccessMessage"] is string successMessage)
+    {
+        <div class="alert-success">@successMessage</div>
+    }
     <form class="form-card" method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
         <div asp-validation-summary="All" class="alert-error"></div>
         <div class="form-field"><label asp-for="Input.Email">Email</label><input asp-for="Input.Email" type="email" /><span asp-validation-for="Input.Email" class="field-error"></span></div>
         <div class="form-field"><label asp-for="Input.Password">Пароль</label><input asp-for="Input.Password" type="password" /><span asp-validation-for="Input.Password" class="field-error"></span></div>
