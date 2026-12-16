@@ -4,7 +4,7 @@
 @{ ViewData["Title"] = Model.Product!.Name; }
 
 <div class="product-page">
-    <div class="product-gallery"><span class="product-emoji-large">📦</span></div>
+    <div class="product-gallery"><span class="product-emoji-large">@GearFlow.ViewModels.ProductEmoji.For(Model.Product!)</span></div>
     <div class="product-details">
         <h1>@Model.Product.Name</h1>
         <div style="margin-bottom:12px">

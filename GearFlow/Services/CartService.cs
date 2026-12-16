@@ -59,6 +59,58 @@ public class CartService : ICartService
         return OperationResult.Ok();
     }
 
+    public async Task<OperationResult> ChangeProductAsync(string userId, int cartItemId, int newProductId)
+    {
+        if (string.IsNullOrWhiteSpace(userId))
+            return OperationResult.Fail("Потрібен вхід.");
+
+        var item = await db.CartItems
+            .FirstOrDefaultAsync(cartItem => cartItem.Id == cartItemId && cartItem.UserID == userId);
+        if (item == null)
+            return OperationResult.Fail("Позиції немає в кошику.");
+
+        if (item.ProductId == newProductId)
+            return OperationResult.Ok();
+
+        var product = await db.Products
+            .Include(candidate => candidate.Category)
+            .FirstOrDefaultAsync(candidate =>
+                candidate.Id == newProductId &&
+                candidate.IsActive &&
+                candidate.Category != null &&
+                candidate.Category.IsActive);
+        if (product == null)
+            return OperationResult.Fail("Товар недоступний.");
+
+        if (product.StockQuantity < item.Quantity)
+            return OperationResult.Fail("Недостатньо товару на складі.");
+
+        var existingItem = await db.CartItems.FirstOrDefaultAsync(cartItem =>
+            cartItem.UserID == userId &&
+            cartItem.ProductId == newProductId &&
+            cartItem.Id != cartItemId);
+
+        if (existingItem != null)
+        {
+            var combinedQuantity = existingItem.Quantity + item.Quantity;
+            if (combinedQuantity > 20)
+                return OperationResult.Fail("У кошику максимум 20 одиниць товару.");
+
+            if (combinedQuantity > product.StockQuantity)
+                return OperationResult.Fail("Недостатньо товару на складі.");
+
+            existingItem.Quantity = combinedQuantity;
+            db.CartItems.Remove(item);
+        }
+        else
+        {
+            item.ProductId = newProductId;
+        }
+
+        await db.SaveChangesAsync();
+        return OperationResult.Ok();
+    }
+
     public async Task<OperationResult> RemoveItemAsync(string userId, int cartItemId)
     {
         var item = await db.CartItems.FirstOrDefaultAsync(c => c.Id == cartItemId && c.UserID == userId);

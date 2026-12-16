@@ -6,6 +6,11 @@
 <div class="checkout-page">
     <h1 style="margin-top:0;color:var(--dark)">Оформлення замовлення</h1>
     @if (!string.IsNullOrEmpty(Model.Error)) { <div class="alert-error">@Model.Error</div> }
+    @if (ViewData["CartMessage"] is string cartMessage)
+    {
+        var isError = ViewData["CartMessageIsError"] is bool messageIsError && messageIsError;
+        <div class="@(isError ? "alert-error" : "free-delivery-hint")" role="status">@cartMessage</div>
+    }
 
     <div class="checkout-layout">
         <div class="checkout-form-block">
@@ -30,7 +35,31 @@
             <h3>Ваше замовлення</h3>
             @foreach (var r in Model.Cart.Rows)
             {
-                <div class="summary-row"><span>@r.ProductName × @r.Quantity</span><span>@r.LineTotal грн</span></div>
+                <div class="checkout-item">
+                    <div class="checkout-item-info">
+                        <strong>@r.ProductName</strong>
+                        <span>@r.Quantity × @r.UnitPrice.ToString("N2") грн</span>
+                        <b>@r.LineTotal.ToString("N2") грн</b>
+                    </div>
+                    <form method="post" asp-page-handler="ChangeProduct" class="checkout-item-change">
+                        <input type="hidden" name="cartItemId" value="@r.CartItemId" />
+                        <label for="newProductId-@r.CartItemId">Замінити товар</label>
+                        <select id="newProductId-@r.CartItemId" name="newProductId" required>
+                            @if (!Model.Products.Any(product => product.Id == r.ProductId))
+                            {
+                                <option value="@r.ProductId" selected>@r.ProductName (поточний)</option>
+                            }
+                            @foreach (var product in Model.Products.Where(product =>
+                                product.Id == r.ProductId || product.StockQuantity >= r.Quantity))
+                            {
+                                <option value="@product.Id" selected="@(product.Id == r.ProductId)">
+                                    @product.Name — @product.Price.ToString("N2") грн
+                                </option>
+                            }
+                        </select>
+                        <button type="submit" class="btn-secondary">Замінити</button>
+                    </form>
+                </div>
             }
             <div class="summary-row"><span>Товари</span><span>@Model.Cart.Subtotal грн</span></div>
             <div class="summary-row"><span>Доставка</span><span>@(Model.Cart.DeliveryFee == 0 ? "Безкоштовно" : $"{Model.Cart.DeliveryFee} грн")</span></div>

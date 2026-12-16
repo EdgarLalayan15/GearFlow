@@ -1,12 +1,66 @@
-@* Главная страница административного раздела. *@
+@* Сводка показателей и переходы в разделы управления. *@
 @page
 @model GearFlow.Pages.Admin.IndexModel
 @{ ViewData["Title"] = "Адмінка"; }
-<div class="admin-page">
-    <h1>Адмінка GearFlow</h1>
-    <div class="admin-tiles">
-        <a class="admin-tile" asp-page="/Admin/Products/Index"><span>📦</span>Товари</a>
-        <a class="admin-tile" asp-page="/Admin/Categories/Index"><span>🗂</span>Категорії</a>
-        <a class="admin-tile" asp-page="/Admin/Orders/Index"><span>📋</span>Замовлення</a>
-    </div>
-</div>
+
+<main class="admin-page admin-dashboard">
+    <header class="dashboard-heading">
+        <div>
+            <span class="dashboard-eyebrow">GEARFLOW · КЕРУВАННЯ</span>
+            <h1>Адмін-панель</h1>
+            <p>Поточний стан каталогу, складу та замовлень.</p>
+        </div>
+    </header>
+
+    <section class="dashboard-grid" aria-label="Статистика магазину">
+        <a class="dashboard-card" asp-page="/Admin/Products/Index">
+            <div class="dashboard-card-heading">
+                <span class="dashboard-icon" aria-hidden="true">▦</span>
+                <span class="dashboard-card-title">Товари</span>
+            </div>
+            <div class="dashboard-primary-stat">
+                <strong>@Model.ActiveProductCount</strong>
+                <span>активних з @Model.ProductCount</span>
+            </div>
+            <dl class="dashboard-details">
+                <div><dt>В архіві</dt><dd>@Model.ArchivedProductCount</dd></div>
+                <div><dt>Одиниць на складі</dt><dd>@Model.ActiveStockUnits</dd></div>
+                <div><dt>Без залишку</dt><dd>@Model.ActiveProductsOutOfStock</dd></div>
+            </dl>
+            <span class="dashboard-card-link">Керувати товарами <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="dashboard-card" asp-page="/Admin/Categories/Index">
+            <div class="dashboard-card-heading">
+                <span class="dashboard-icon" aria-hidden="true">▤</span>
+                <span class="dashboard-card-title">Категорії</span>
+            </div>
+            <div class="dashboard-primary-stat">
+                <strong>@Model.CategoryCount</strong>
+                <span>усього</span>
+            </div>
+            <dl class="dashboard-details">
+                <div><dt>Активні</dt><dd>@Model.ActiveCategoryCount</dd></div>
+            </dl>
+            <span class="dashboard-card-link">Керувати категоріями <span aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="dashboard-card" asp-page="/Admin/Orders/Index">
+            <div class="dashboard-card-heading">
+                <span class="dashboard-icon" aria-hidden="true">▣</span>
+                <span class="dashboard-card-title">Замовлення</span>
+            </div>
+            <div class="dashboard-primary-stat">
+                <strong>@Model.OrderCount</strong>
+                <span>усього</span>
+            </div>
+            <dl class="dashboard-details">
+                <div><dt>Нові</dt><dd>@Model.NewOrderCount</dd></div>
+                <div><dt>В обробці</dt><dd>@Model.ProcessingOrderCount</dd></div>
+                <div><dt>Завершені</dt><dd>@Model.CompletedOrderCount</dd></div>
+                <div><dt>Скасовані</dt><dd>@Model.CancelledOrderCount</dd></div>
+            </dl>
+            <span class="dashboard-card-link">Переглянути замовлення <span aria-hidden="true">→</span></span>
+        </a>
+    </section>
+</main>

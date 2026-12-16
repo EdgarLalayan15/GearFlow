@@ -30,7 +30,7 @@
         <article class="product-card">
             <a class="product-image" asp-page="/Products/Details" asp-route-id="@p.Id">
                 <span class="product-id">#@p.Id</span>
-                <span class="product-image-icon">📦</span>
+                <span class="product-image-icon">@GearFlow.ViewModels.ProductEmoji.For(p)</span>
             </a>
             <div class="product-info">
                 <span class="product-category">@p.Category?.Name</span>
